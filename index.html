@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael's PC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================== BOOT SCREEN (full-screen overlay) ==================== -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo-xp">
+                <div class="xp-flag">🪟</div>
+                <div class="xp-brand">Windows<span class="xp-text">XP</span></div>
+            </div>
+            <div class="boot-loader-bar">
+                <div class="boot-loader-fill" id="boot-fill"></div>
+            </div>
+            <div class="boot-status" id="boot-status">Loading your personal settings...</div>
+        </div>
+        <div class="boot-copyright">Copyright © Microsoft Corporation</div>
+    </div>
+
+    <!-- ==================== XP DESKTOP ==================== -->
+    <div id="xp-desktop" class="xp-desktop hidden">
+        <!-- Desktop wallpaper is set via CSS background-image -->
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" data-app="mycomputer" ondblclick="Desktop.openApp('mycomputer')">
+                <div class="desktop-icon-img">💻</div>
+                <div class="desktop-icon-label">My Computer</div>
+            </div>
+            <div class="desktop-icon" data-app="mydocuments" ondblclick="Desktop.openApp('mydocuments')">
+                <div class="desktop-icon-img">📁</div>
+                <div class="desktop-icon-label">My Documents</div>
+            </div>
+            <div class="desktop-icon" data-app="myphotos" ondblclick="Desktop.openApp('myphotos')">
+                <div class="desktop-icon-img">📸</div>
+                <div class="desktop-icon-label">My Photos</div>
+            </div>
+            <div class="desktop-icon" data-app="chatterbox" ondblclick="Desktop.openApp('chatterbox')">
+                <div class="desktop-icon-img">💬</div>
+                <div class="desktop-icon-label">ChatterBox Messenger</div>
+            </div>
+            <div class="desktop-icon" data-app="notepad" ondblclick="Desktop.openApp('notepad')">
+                <div class="desktop-icon-img">📝</div>
+                <div class="desktop-icon-label">notes.txt</div>
+            </div>
+            <div class="desktop-icon" data-app="recyclebin" ondblclick="Desktop.openApp('recyclebin')">
+                <div class="desktop-icon-img">🗑️</div>
+                <div class="desktop-icon-label">Recycle Bin</div>
+            </div>
+        </div>
+
+        <!-- Horror desktop icons (hidden until horror phase) -->
+        <div class="desktop-icons horror-icons hidden" id="horror-desktop-icons">
+            <div class="desktop-icon horror-file" ondblclick="Desktop.openHorrorFile('watching')">
+                <div class="desktop-icon-img">👁️</div>
+                <div class="desktop-icon-label" style="color:#cc2233">i_see_you.exe</div>
+            </div>
+            <div class="desktop-icon horror-file" ondblclick="Desktop.openHorrorFile('addresses')">
+                <div class="desktop-icon-img">📄</div>
+                <div class="desktop-icon-label" style="color:#cc2233">addresses.txt</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== START MENU ==================== -->
+    <div id="start-menu" class="start-menu hidden">
+        <div class="start-menu-header">
+            <img src="assets/michael.png" class="start-menu-avatar" onerror="this.style.display='none'">
+            <span class="start-menu-username">Michael</span>
+        </div>
+        <div class="start-menu-body">
+            <div class="start-menu-left">
+                <div class="start-menu-item start-menu-pinned" onclick="Desktop.openApp('chatterbox')">
+                    <span class="start-item-icon">💬</span> ChatterBox Messenger
+                </div>
+                <div class="start-menu-separator"></div>
+                <div class="start-menu-item" onclick="Desktop.openApp('myphotos')">
+                    <span class="start-item-icon">📸</span> My Photos
+                </div>
+                <div class="start-menu-item" onclick="Desktop.openApp('notepad')">
+                    <span class="start-item-icon">📝</span> Notepad
+                </div>
+                <div class="start-menu-item" onclick="Desktop.openApp('mycomputer')">
+                    <span class="start-item-icon">💻</span> My Computer
+                </div>
+                <div class="start-menu-separator"></div>
+                <div class="start-menu-item" onclick="Desktop.openApp('minesweeper')">
+                    <span class="start-item-icon">💣</span> Minesweeper
+                </div>
+                <div class="start-menu-item" onclick="Desktop.openApp('calculator')">
+                    <span class="start-item-icon">🧮</span> Calculator
+                </div>
+            </div>
+            <div class="start-menu-right">
+                <div class="start-menu-item start-right-item" onclick="Desktop.openApp('mydocuments')">
+                    <span class="start-item-icon">📁</span> My Documents
+                </div>
+                <div class="start-menu-item start-right-item" onclick="Desktop.openApp('myphotos')">
+                    <span class="start-item-icon">🖼️</span> My Pictures
+                </div>
+                <div class="start-menu-item start-right-item" onclick="Desktop.openApp('mycomputer')">
+                    <span class="start-item-icon">💻</span> My Computer
+                </div>
+                <div class="start-menu-separator"></div>
+                <div class="start-menu-item start-right-item" onclick="Desktop.openApp('controlpanel')">
+                    <span class="start-item-icon">⚙️</span> Control Panel
+                </div>
+                <div class="start-menu-item start-right-item" onclick="Desktop.showDialog('Help and Support','❓','Windows Help and Support Center\n\nTopics:\n• Networking and the Web\n• Security and Privacy\n• Hardware\n• System Administration\n\nOr just ask your older brother.\nHe probably knows more than this anyway.')">
+                    <span class="start-item-icon">❓</span> Help and Support
+                </div>
+                <div class="start-menu-separator"></div>
+                <div class="start-menu-item start-right-item" id="start-shutdown" onclick="Desktop.shutdown()">
+                    <span class="start-item-icon">🔴</span> Shut Down...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APP WINDOWS ==================== -->
+
+    <!-- MY COMPUTER -->
+    <div id="mycomputer-window" class="window app-window hidden" data-appname="mycomputer">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'mycomputer-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">💻</span>
+                <span class="title-text">My Computer</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('mycomputer')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('mycomputer-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('mycomputer')">✕</button>
+            </div>
+        </div>
+        <div class="app-toolbar">
+            <span class="toolbar-item">📁 File</span>
+            <span class="toolbar-item">✏️ Edit</span>
+            <span class="toolbar-item">👁️ View</span>
+            <span class="toolbar-item">⭐ Favorites</span>
+            <span class="toolbar-item">❓ Help</span>
+        </div>
+        <div class="app-address-bar">
+            <span class="address-label">Address</span>
+            <div class="address-input">💻 My Computer</div>
+        </div>
+        <div class="app-body explorer-body">
+            <div class="explorer-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-header">System Tasks</div>
+                    <div class="sidebar-link">View system information</div>
+                    <div class="sidebar-link">Add or remove programs</div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-header">Other Places</div>
+                    <div class="sidebar-link" onclick="Desktop.openApp('mydocuments')">My Documents</div>
+                    <div class="sidebar-link" onclick="Desktop.openApp('myphotos')">My Photos</div>
+                </div>
+            </div>
+            <div class="explorer-content">
+                <div class="explorer-section-title">Hard Disk Drives</div>
+                <div class="explorer-items">
+                    <div class="explorer-item">
+                        <div class="explorer-item-icon">💾</div>
+                        <div class="explorer-item-info">
+                            <div class="explorer-item-name">Local Disk (C:)</div>
+                            <div class="explorer-item-bar"><div class="bar-fill" style="width:67%"></div></div>
+                            <div class="explorer-item-detail">74.5 GB free of 232 GB</div>
+                        </div>
+                    </div>
+                    <div class="explorer-item">
+                        <div class="explorer-item-icon">💿</div>
+                        <div class="explorer-item-info">
+                            <div class="explorer-item-name">DVD Drive (D:)</div>
+                            <div class="explorer-item-detail">No disc inserted</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="explorer-section-title">Devices with Removable Storage</div>
+                <div class="explorer-items">
+                    <div class="explorer-item">
+                        <div class="explorer-item-icon">💾</div>
+                        <div class="explorer-item-info">
+                            <div class="explorer-item-name">USB Drive (E:)</div>
+                            <div class="explorer-item-detail">3.72 GB free of 8 GB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-statusbar">6 objects</div>
+    </div>
+
+    <!-- MY DOCUMENTS -->
+    <div id="mydocuments-window" class="window app-window hidden" data-appname="mydocuments">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'mydocuments-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">📁</span>
+                <span class="title-text">My Documents</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('mydocuments')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('mydocuments-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('mydocuments')">✕</button>
+            </div>
+        </div>
+        <div class="app-toolbar">
+            <span class="toolbar-item">📁 File</span>
+            <span class="toolbar-item">✏️ Edit</span>
+            <span class="toolbar-item">👁️ View</span>
+        </div>
+        <div class="app-address-bar">
+            <span class="address-label">Address</span>
+            <div class="address-input">📁 C:\Documents and Settings\Michael\My Documents</div>
+        </div>
+        <div class="app-body explorer-body">
+            <div class="explorer-content" style="width:100%">
+                <div class="explorer-items file-grid">
+                    <div class="file-item" ondblclick="Desktop.openApp('myphotos')">
+                        <div class="file-icon">📸</div>
+                        <div class="file-name">My Photos</div>
+                    </div>
+                    <div class="file-item" ondblclick="Desktop.showDialog('Music','🎵','My Music\n\nEmpty folder.\n\nMichael uses Spotify instead.')">
+                        <div class="file-icon">🎵</div>
+                        <div class="file-name">My Music</div>
+                    </div>
+                    <div class="file-item" ondblclick="Desktop.showDialog('homework','📄','homework_final_FINAL_v3.docx\n\nFile is corrupted.\n\nTypical.')">
+                        <div class="file-icon">📄</div>
+                        <div class="file-name">homework_final_FINAL_v3.docx</div>
+                    </div>
+                    <div class="file-item" ondblclick="Desktop.openApp('notepad')">
+                        <div class="file-icon">📝</div>
+                        <div class="file-name">notes.txt</div>
+                    </div>
+                    <div class="file-item" ondblclick="Desktop.showDialog('Birthday Plans','📋','Alex Birthday Ideas:\n- Game night (April 5th)\n- Get everyone online\n- Caedmon owes $5 for the gift card\n- Eli said he\'d make a cake (lol)')">
+                        <div class="file-icon">📋</div>
+                        <div class="file-name">alex_birthday_plans.txt</div>
+                    </div>
+                    <div class="file-item" ondblclick="Desktop.showDialog('School','📁','English Essay Draft.docx\nMath Homework Ch.12.pdf\nHistory Project Notes.txt\n\n3 items')">
+                        <div class="file-icon">📁</div>
+                        <div class="file-name">School Stuff</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-statusbar">6 objects</div>
+    </div>
+
+    <!-- MY PHOTOS -->
+    <div id="myphotos-window" class="window app-window hidden" data-appname="myphotos">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'myphotos-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">📸</span>
+                <span class="title-text">My Photos</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('myphotos')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('myphotos-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('myphotos')">✕</button>
+            </div>
+        </div>
+        <div class="app-toolbar">
+            <span class="toolbar-item">📁 File</span>
+            <span class="toolbar-item">✏️ Edit</span>
+            <span class="toolbar-item">👁️ View</span>
+            <span class="toolbar-item">🖨️ Print</span>
+        </div>
+        <div class="app-address-bar">
+            <span class="address-label">Address</span>
+            <div class="address-input">📸 C:\Documents and Settings\Michael\My Photos</div>
+        </div>
+        <div class="app-body photos-body">
+            <div class="explorer-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-header">Picture Tasks</div>
+                    <div class="sidebar-link">View as slideshow</div>
+                    <div class="sidebar-link">Order prints online</div>
+                    <div class="sidebar-link">Print this picture</div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-header">File and Folder Tasks</div>
+                    <div class="sidebar-link">Make a new folder</div>
+                    <div class="sidebar-link">Share this folder</div>
+                </div>
+            </div>
+            <div class="photos-grid" id="photos-grid">
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/alex.png" alt="Alex" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">alex.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-alex2.png" alt="Alex 2" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">alex_2.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-alex-chloe.png" alt="Alex & Chloe" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">alex_and_chloe.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/caedmon.png" alt="Caedmon" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">caedmon.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-caedmon2.png" alt="Caedmon 2" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">caedmon_2.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/eli.png" alt="Eli" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">eli.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-eli2.png" alt="Eli 2" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">eli_2.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-eli3.png" alt="Eli 3" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">eli_3.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/michael.png" alt="Michael" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">me.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/photo-michael2.png" alt="Michael 2" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">me_2.png</div>
+                </div>
+                <div class="photo-thumb" onclick="Desktop.viewPhoto(this)">
+                    <img src="assets/wallpaper.png" alt="Group" onerror="this.parentElement.style.display='none'">
+                    <div class="photo-label">the_boys.png</div>
+                </div>
+            </div>
+        </div>
+        <div class="app-statusbar" id="photos-statusbar">11 objects</div>
+    </div>
+
+    <!-- PHOTO VIEWER LIGHTBOX -->
+    <div id="photo-viewer" class="photo-viewer hidden" onclick="this.classList.add('hidden')">
+        <div class="photo-viewer-content" onclick="event.stopPropagation()">
+            <div class="photo-viewer-titlebar">
+                <span>Windows Picture and Fax Viewer</span>
+                <button class="title-btn close-btn" onclick="document.getElementById('photo-viewer').classList.add('hidden')">✕</button>
+            </div>
+            <div class="photo-viewer-image-wrap">
+                <img id="photo-viewer-img" src="" alt="Photo">
+            </div>
+            <div class="photo-viewer-toolbar">
+                <button class="photo-toolbar-btn" onclick="document.getElementById('photo-viewer').classList.add('hidden')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTEPAD -->
+    <div id="notepad-window" class="window app-window hidden" data-appname="notepad">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'notepad-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">📝</span>
+                <span class="title-text">notes.txt - Notepad</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('notepad')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('notepad-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('notepad')">✕</button>
+            </div>
+        </div>
+        <div class="app-toolbar">
+            <span class="toolbar-item">File</span>
+            <span class="toolbar-item">Edit</span>
+            <span class="toolbar-item">Format</span>
+            <span class="toolbar-item">View</span>
+            <span class="toolbar-item">Help</span>
+        </div>
+        <div class="app-body notepad-body">
+            <textarea class="notepad-textarea" id="notepad-text" spellcheck="false">TODO:
+- finish english essay (due tuesday!!)
+- ask mom about going to alex's for his bday
+- tell caedmon to stop being weird in the gc
+- eli wants to show me lebron's new trick
+
+stuff to remember:
+- alex bday april 5th (he's turning 18 lol old man)
+- caedmon still owes me $5
+- password for school laptop: dolphins2024
+- wifi password at dad's house: martinez99
+
+---
+group chat names: "the boys"
+alex = nerd/old man
+caedmon = short king/IDF agent
+eli = nicest person alive tbh
+me = apparently "too cool for us now" because of gf
+
+i should get on chatterbox more. feel bad for ghosting them.
+</textarea>
+        </div>
+        <div class="app-statusbar">Ln 1, Col 1</div>
+    </div>
+
+    <!-- RECYCLE BIN -->
+    <div id="recyclebin-window" class="window app-window hidden" data-appname="recyclebin">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'recyclebin-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">🗑️</span>
+                <span class="title-text">Recycle Bin</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('recyclebin')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('recyclebin-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('recyclebin')">✕</button>
+            </div>
+        </div>
+        <div class="app-toolbar">
+            <span class="toolbar-item">📁 File</span>
+            <span class="toolbar-item">✏️ Edit</span>
+            <span class="toolbar-item">👁️ View</span>
+        </div>
+        <div class="app-body explorer-body">
+            <div class="explorer-content" style="width:100%">
+                <div class="explorer-items file-grid">
+                    <div class="file-item">
+                        <div class="file-icon">📄</div>
+                        <div class="file-name">old_essay_draft.docx</div>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-icon">🖼️</div>
+                        <div class="file-name">screenshot_23.png</div>
+                    </div>
+                    <div class="file-item">
+                        <div class="file-icon">📄</div>
+                        <div class="file-name">Untitled.txt</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-statusbar">3 objects | 847 KB</div>
+    </div>
+
+    <!-- ==================== CHATTERBOX SIGN-IN ==================== -->
+    <div id="signin-window" class="window app-window hidden" data-appname="chatterbox" style="width:340px;top:50%;left:50%;transform:translate(-50%,-50%)">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'signin-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">💬</span>
+                <span class="title-text">ChatterBox Messenger - Sign In</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('chatterbox')">_</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('chatterbox')">✕</button>
+            </div>
+        </div>
+        <div class="signin-body">
+            <div class="signin-logo">💬 ChatterBox</div>
+            <div class="signin-avatar-area">
+                <img src="assets/michael.png" class="signin-avatar-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+                <div class="signin-avatar" style="display:none">👤</div>
+            </div>
+            <div class="signin-form">
+                <div class="signin-field">
+                    <label>E-mail address:</label>
+                    <input type="text" value="michael@chatterbox.com" readonly class="signin-input">
+                </div>
+                <div class="signin-field">
+                    <label>Password:</label>
+                    <input type="password" value="password123" readonly class="signin-input">
+                </div>
+                <div class="signin-options">
+                    <label><input type="checkbox" checked disabled> Remember me</label>
+                    <label><input type="checkbox" checked disabled> Sign in automatically</label>
+                </div>
+                <button class="signin-btn" id="signin-btn" onclick="Game.startSignIn()">Sign In</button>
+            </div>
+            <div class="signin-status" id="signin-status"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN MESSENGER WINDOW ==================== -->
+    <div id="messenger-window" class="window app-window hidden" data-appname="messenger">
+        <!-- Title bar -->
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'messenger-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">💬</span>
+                <span class="title-text">ChatterBox Messenger — the boys</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('messenger')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('messenger-window')">□</button>
+                <button class="title-btn close-btn" id="close-messenger">✕</button>
+            </div>
+        </div>
+
+        <!-- Menu bar -->
+        <div class="menu-bar">
+            <div class="menu-dropdown">
+                <span class="menu-item">File</span>
+                <div class="menu-dropdown-content">
+                    <div class="menu-dropdown-item" id="menu-signout">Sign Out</div>
+                    <div class="menu-separator"></div>
+                    <div class="menu-dropdown-item" id="menu-exit">Exit</div>
+                </div>
+            </div>
+            <div class="menu-dropdown">
+                <span class="menu-item">Actions</span>
+                <div class="menu-dropdown-content">
+                    <div class="menu-dropdown-item" id="menu-nudge">Send a Nudge!</div>
+                    <div class="menu-dropdown-item" id="menu-wink">Send a Wink</div>
+                </div>
+            </div>
+            <div class="menu-dropdown">
+                <span class="menu-item">Tools</span>
+                <div class="menu-dropdown-content">
+                    <div class="menu-dropdown-item" id="menu-options">Options...</div>
+                </div>
+            </div>
+            <div class="menu-dropdown">
+                <span class="menu-item">Help</span>
+                <div class="menu-dropdown-content">
+                    <div class="menu-dropdown-item" id="menu-about">About ChatterBox</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content: member list + group chat -->
+        <div class="messenger-body">
+            <!-- Member list sidebar -->
+            <div class="member-list">
+                <div class="member-list-header">the boys</div>
+                <div class="member-list-subheader">Group Chat — 4 members</div>
+                <div class="member-separator"></div>
+
+                <div class="member-item" id="member-alex">
+                    <div class="member-avatar-wrap">
+                        <img src="assets/alex.png" alt="Alex" class="member-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="member-avatar-fallback" style="background:#4a90d9">A</div>
+                        <span class="member-status-dot online" id="alex-dot"></span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name member-color-alex">Alex</div>
+                        <div class="member-mood" id="alex-mood">studying 📚</div>
+                    </div>
+                </div>
+
+                <div class="member-item" id="member-caedmon">
+                    <div class="member-avatar-wrap">
+                        <img src="assets/caedmon.png" alt="Caedmon" class="member-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="member-avatar-fallback" style="background:#d9844a">C</div>
+                        <span class="member-status-dot online" id="caedmon-dot"></span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name member-color-caedmon">Caedmon</div>
+                        <div class="member-mood" id="caedmon-mood">gaming rn 🎮</div>
+                    </div>
+                </div>
+
+                <div class="member-item" id="member-eli">
+                    <div class="member-avatar-wrap">
+                        <img src="assets/eli.png" alt="Eli" class="member-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="member-avatar-fallback" style="background:#4ad97a">E</div>
+                        <span class="member-status-dot online" id="eli-dot"></span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name member-color-eli">Eli</div>
+                        <div class="member-mood" id="eli-mood">lebron says hi 🐱</div>
+                    </div>
+                </div>
+
+                <!-- Hacker member (hidden until they join) -->
+                <div class="member-item member-hacker hidden" id="member-hacker">
+                    <div class="member-avatar-wrap">
+                        <div class="member-avatar-fallback hacker-avatar" style="display:flex">?</div>
+                        <span class="member-status-dot hacker-dot"></span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name member-color-hacker" id="hacker-name">guest_0</div>
+                        <div class="member-mood" id="hacker-mood">...</div>
+                    </div>
+                </div>
+
+                <div class="member-separator"></div>
+
+                <div class="member-item member-you">
+                    <div class="member-avatar-wrap">
+                        <img src="assets/michael.png" alt="Michael" class="member-avatar" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                        <div class="member-avatar-fallback" style="background:#5a6abb">M</div>
+                        <span class="member-status-dot online"></span>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name member-color-you">You (Michael)</div>
+                        <div class="member-mood">Online</div>
+                    </div>
+                </div>
+
+                <div class="member-list-footer">
+                    <button class="member-action-btn nudge-btn-sidebar">👊 Nudge</button>
+                </div>
+            </div>
+
+            <!-- Group chat area -->
+            <div class="chat-panel">
+                <div class="chat-header-bar">
+                    <div class="chat-header-left">
+                        <span class="chat-header-name">the boys</span>
+                        <span class="chat-header-mood" id="chat-header-info">— 4 members online</span>
+                    </div>
+                    <div class="chat-header-right">
+                        <button class="chat-action-btn nudge-btn">👊 Nudge</button>
+                        <button class="chat-action-btn" id="webcam-btn">📷 Webcam</button>
+                        <button class="chat-action-btn" id="call-btn">📞 Call</button>
+                    </div>
+                </div>
+
+                <div class="chat-display-area">
+                    <div class="chat-messages-scroll" id="messages"></div>
+                </div>
+
+                <div class="chat-bottom-area">
+                    <div class="typing-indicator hidden" id="typing-indicator">
+                        <span id="typing-text">Someone is typing...</span>
+                    </div>
+                    <div class="chat-choices" id="choices">
+                        <div class="waiting-text">Waiting for messages...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status bar -->
+        <div class="status-bar">
+            <span class="status-left" id="status-text">🟢 Connected to ChatterBox Network</span>
+            <span class="status-right" id="status-contacts">4 members online</span>
+        </div>
+    </div>
+
+    <!-- ==================== VOLUME POPUP ==================== -->
+    <div id="volume-popup" class="volume-popup hidden">
+        <div class="volume-popup-title">Volume Control</div>
+        <div class="volume-popup-body">
+            <div class="volume-slider-wrap">
+                <div class="volume-label">🔊</div>
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="80" orient="vertical"
+                    oninput="Desktop.setVolume(this.value)">
+                <div class="volume-label">🔇</div>
+            </div>
+            <div class="volume-value" id="volume-value">80%</div>
+            <label class="volume-mute"><input type="checkbox" id="volume-mute" onchange="Desktop.toggleMute(this.checked)"> Mute</label>
+        </div>
+    </div>
+
+    <!-- ==================== CALCULATOR ==================== -->
+    <div id="calculator-window" class="window app-window hidden" data-appname="calculator" style="width:230px;height:320px">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'calculator-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">🧮</span>
+                <span class="title-text">Calculator</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('calculator')">_</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('calculator')">✕</button>
+            </div>
+        </div>
+        <div class="calc-body">
+            <input type="text" class="calc-display" id="calc-display" value="0" readonly>
+            <div class="calc-buttons">
+                <button class="calc-btn calc-mem" onclick="Calc.memoryAction('MC')">MC</button>
+                <button class="calc-btn calc-mem" onclick="Calc.memoryAction('MR')">MR</button>
+                <button class="calc-btn calc-mem" onclick="Calc.memoryAction('MS')">MS</button>
+                <button class="calc-btn calc-mem" onclick="Calc.memoryAction('M+')">M+</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('←')">←</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('CE')">CE</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('C')">C</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('±')">±</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('√')">√</button>
+                <button class="calc-btn" onclick="Calc.input('7')">7</button>
+                <button class="calc-btn" onclick="Calc.input('8')">8</button>
+                <button class="calc-btn" onclick="Calc.input('9')">9</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('/')">/</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('%')">%</button>
+                <button class="calc-btn" onclick="Calc.input('4')">4</button>
+                <button class="calc-btn" onclick="Calc.input('5')">5</button>
+                <button class="calc-btn" onclick="Calc.input('6')">6</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('*')">*</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('1/')">1/x</button>
+                <button class="calc-btn" onclick="Calc.input('1')">1</button>
+                <button class="calc-btn" onclick="Calc.input('2')">2</button>
+                <button class="calc-btn" onclick="Calc.input('3')">3</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('-')">-</button>
+                <button class="calc-btn calc-eq" onclick="Calc.input('=')">=</button>
+                <button class="calc-btn calc-zero" onclick="Calc.input('0')">0</button>
+                <button class="calc-btn" onclick="Calc.input('.')">.</button>
+                <button class="calc-btn calc-op" onclick="Calc.input('+')">+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MINESWEEPER ==================== -->
+    <div id="minesweeper-window" class="window app-window hidden" data-appname="minesweeper" style="width:300px;height:380px">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'minesweeper-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">💣</span>
+                <span class="title-text">Minesweeper</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('minesweeper')">_</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('minesweeper')">✕</button>
+            </div>
+        </div>
+        <div class="mines-toolbar">
+            <span class="mines-counter" id="mines-counter">010</span>
+            <button class="mines-face" id="mines-face" onclick="Mines.reset()">🙂</button>
+            <span class="mines-counter" id="mines-timer">000</span>
+        </div>
+        <div class="mines-grid" id="mines-grid"></div>
+    </div>
+
+    <!-- ==================== CONTROL PANEL ==================== -->
+    <div id="controlpanel-window" class="window app-window hidden" data-appname="controlpanel" style="width:500px;height:400px">
+        <div class="title-bar" onmousedown="Desktop.startDrag(event, 'controlpanel-window')">
+            <div class="title-bar-left">
+                <span class="title-icon">⚙️</span>
+                <span class="title-text">Control Panel</span>
+            </div>
+            <div class="title-bar-buttons">
+                <button class="title-btn min-btn" onclick="Desktop.minimizeApp('controlpanel')">_</button>
+                <button class="title-btn max-btn" onclick="Desktop.maximizeApp('controlpanel-window')">□</button>
+                <button class="title-btn close-btn" onclick="Desktop.closeApp('controlpanel')">✕</button>
+            </div>
+        </div>
+        <div class="app-body explorer-body">
+            <div class="explorer-content" style="width:100%">
+                <div class="explorer-section-title">Pick a category</div>
+                <div class="cpanel-grid">
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('display')">
+                        <div class="cpanel-icon">🖥️</div>
+                        <div class="cpanel-label">Display</div>
+                        <div class="cpanel-desc">Change wallpaper, screen saver, resolution</div>
+                    </div>
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('sound')">
+                        <div class="cpanel-icon">🔊</div>
+                        <div class="cpanel-label">Sounds and Audio</div>
+                        <div class="cpanel-desc">Adjust volume, change sound scheme</div>
+                    </div>
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('network')">
+                        <div class="cpanel-icon">🌐</div>
+                        <div class="cpanel-label">Network Connections</div>
+                        <div class="cpanel-desc">View network status and connections</div>
+                    </div>
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('users')">
+                        <div class="cpanel-icon">👤</div>
+                        <div class="cpanel-label">User Accounts</div>
+                        <div class="cpanel-desc">Change account settings, passwords</div>
+                    </div>
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('security')">
+                        <div class="cpanel-icon">🛡️</div>
+                        <div class="cpanel-label">Security Center</div>
+                        <div class="cpanel-desc">Firewall, updates, virus protection</div>
+                    </div>
+                    <div class="cpanel-item" onclick="Desktop.openCPanelSection('datetime')">
+                        <div class="cpanel-icon">🕐</div>
+                        <div class="cpanel-label">Date and Time</div>
+                        <div class="cpanel-desc">Set date, time, and time zone</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="app-statusbar">6 objects</div>
+    </div>
+
+    <!-- ==================== OVERLAYS ==================== -->
+    <div id="glitch-overlay" class="glitch-overlay hidden"></div>
+    <div id="heavy-glitch" class="heavy-glitch hidden"></div>
+
+    <!-- Jumpscare overlay -->
+    <div id="jumpscare-overlay" class="jumpscare-overlay hidden">
+        <canvas id="jumpscare-canvas" width="1920" height="1080"></canvas>
+        <div id="jumpscare-text" class="jumpscare-text"></div>
+    </div>
+
+    <!-- Breathing/anxiety overlay -->
+    <div id="anxiety-overlay" class="anxiety-overlay hidden"></div>
+
+    <!-- Webcam indicator -->
+    <div id="webcam-indicator" class="webcam-indicator hidden">
+        <div class="webcam-dot"></div>
+        <span>Camera Active</span>
+    </div>
+
+    <!-- Error popup 1 -->
+    <div id="fake-error" class="fake-error hidden">
+        <div class="fake-error-titlebar">
+            <span class="fake-error-title-icon">⚠️</span>
+            <span class="fake-error-title-text" id="error-title">Error</span>
+            <button class="title-btn close-btn" id="error-close-x">✕</button>
+        </div>
+        <div class="fake-error-body">
+            <div class="fake-error-icon">⚠️</div>
+            <div class="fake-error-message" id="error-message">An unexpected error has occurred.</div>
+        </div>
+        <div class="fake-error-buttons">
+            <button class="fake-error-btn" id="error-ok">OK</button>
+        </div>
+    </div>
+
+    <!-- Error popup 2 -->
+    <div id="fake-error-2" class="fake-error hidden" style="top:55%;left:52%">
+        <div class="fake-error-titlebar">
+            <span class="fake-error-title-icon">❌</span>
+            <span class="fake-error-title-text" id="error-title-2">FATAL ERROR</span>
+            <button class="title-btn close-btn" id="error-close-x-2">✕</button>
+        </div>
+        <div class="fake-error-body">
+            <div class="fake-error-icon">❌</div>
+            <div class="fake-error-message" id="error-message-2">Access denied.</div>
+        </div>
+        <div class="fake-error-buttons">
+            <button class="fake-error-btn" id="error-ok-2">OK</button>
+        </div>
+    </div>
+
+    <!-- Black screen -->
+    <div id="black-screen" class="black-screen hidden">
+        <div class="black-screen-text" id="black-screen-text"></div>
+    </div>
+
+    <!-- Hacker console -->
+    <div id="hacker-console" class="hacker-console hidden">
+        <div class="hacker-console-header"><span>C:\WINDOWS\system32\cmd.exe</span></div>
+        <div class="hacker-console-body" id="hacker-console-body"></div>
+    </div>
+
+    <!-- Dialog popup (reusable) -->
+    <div id="dialog-popup" class="fake-error hidden">
+        <div class="fake-error-titlebar">
+            <span class="fake-error-title-icon" id="dialog-icon">ℹ️</span>
+            <span class="fake-error-title-text" id="dialog-title">Windows</span>
+            <button class="title-btn close-btn" id="dialog-close">✕</button>
+        </div>
+        <div class="fake-error-body">
+            <div class="fake-error-icon" id="dialog-body-icon">ℹ️</div>
+            <div class="fake-error-message" id="dialog-message">Message</div>
+        </div>
+        <div class="fake-error-buttons">
+            <button class="fake-error-btn" id="dialog-ok">OK</button>
+        </div>
+    </div>
+
+    <!-- ==================== TASKBAR ==================== -->
+    <div class="taskbar" id="taskbar">
+        <div class="start-button" id="start-button">
+            <span class="start-flag">🪟</span>
+            <span class="start-text">start</span>
+        </div>
+        <div class="taskbar-divider"></div>
+        <div class="taskbar-items" id="taskbar-items">
+            <!-- Taskbar items are added dynamically when apps open -->
+        </div>
+        <div class="system-tray" id="system-tray">
+            <span class="tray-icon" title="ChatterBox Messenger" onclick="Desktop.openApp('chatterbox')">💬</span>
+            <span class="tray-icon" title="Volume" id="tray-volume" onclick="Desktop.toggleVolume()">🔊</span>
+            <span class="tray-icon" title="Network" onclick="Desktop.openCPanelSection('network')">🌐</span>
+            <span class="tray-divider"></span>
+            <span class="tray-time" id="tray-time">8:30 PM</span>
+        </div>
+    </div>
+
+    <script src="story.js"></script>
+    <script src="effects.js"></script>
+    <script src="desktop.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
